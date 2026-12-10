@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUZ DE LUNA | Haute Couture &amp; Joaillerie</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--gold:#d4af37;--gold-h:#b8962e;--text:#f5f5f5;--muted:#a3a3a3;--border:#262626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-weight:bold;border-radius:4px;border:none;transition:0.25s}
+.btn-gold{background:var(--gold);color:#000;padding:10px 20px}
+.btn-gold:hover{background:var(--gold-h)}
+.btn-out{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 20px}
+.btn-out:hover{background:var(--gold);color:#000}
+header{background:rgba(10,10,10,0.95);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.nav-links{display:flex;gap:18px;font-size:14px;align-items:center}
+.logo{font-family:Georgia,serif;font-size:24px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+.nav-icons{display:flex;gap:10px;align-items:center}
+.icon-btn{background:transparent;color:var(--text);font-size:15px;padding:6px 10px;border:1px solid var(--border);border-radius:6px}
+.badge{background:var(--gold);color:#000;font-size:11px;padding:2px 6px;border-radius:50%;font-weight:bold}
+.hero{min-height:70vh;background:linear-gradient(rgba(0,0,0,0.6),rgba(10,10,10,0.98)),url('https://pexels.com') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;border-bottom:1px solid var(--border)}
+.hero-sub-top{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:10px}
+.hero-brand{font-family:Georgia,serif;font-size:clamp(36px,7vw,70px);color:var(--gold);letter-spacing:8px;margin-bottom:15px}
+.hero h2{font-size:clamp(22px,4vw,40px);margin-bottom:12px}
+.hero p{color:#d4d4d4;max-width:650px;margin-bottom:25px;font-size:16px}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.sec{padding:50px 5%}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;flex-wrap:wrap;gap:10px}
+.sec-title{font-size:26px}
+.sec-sub{color:var(--muted);font-size:14px;margin-top:5px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.cat-card{position:relative;height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:0.3s}
+.cat-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.cat-card img{width:100%;height:100%;object-fit:cover;filter:brightness(0.65)}
+.cat-info{position:absolute;bottom:15px;inset-inline:10px;text-align:center}
+.cat-info span{color:var(--gold);font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px}
+.search-box{background:var(--card);border:1px solid var(--border);color:#fff;padding:10px 15px;border-radius:6px;width:270px;max-width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.f-btn{background:var(--card);color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:20px;font-size:13px}
+.f-btn.active,.f-btn:hover{background:var(--gold);color:#000}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:0.3s}
+.p-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.p-img{width:100%;height:230px;object-fit:cover;background:#1c1c1c;cursor:pointer}
+.p-body{padding:15px;text-align:center}
+.p-title{font-size:16px;margin-bottom:8px}
+.p-sizes{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.p-sz{border:1px solid #333;padding:2px 8px;font-size:11px;color:#ccc}
+.p-price{color:var(--gold);font-size:17px;font-weight:bold;margin-bottom:12px}
+.unbox{background:var(--card);border-block:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center;gap:30px;padding:50px 5%}
+.unbox img{width:100%;height:320px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;padding:40px 5%;border-bottom:1px solid var(--border);text-align:center}
+.trust-item h4{color:var(--gold);margin:10px 0 5px}
+.trust-item p{color:var(--muted);font-size:13px}
+footer{padding:40px 5% 25px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:25px;color:var(--muted);font-size:14px}
+footer h4{color:var(--gold);margin-bottom:12px}
+footer ul{list-style:none;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;justify-content:center;align-items:center;padding:15px}
+.m-box{background:var(--card);border:1px solid var(--gold);border-radius:10px;max-width:480px;width:100%;padding:22px;position:relative;max-height:90vh;overflow-y:auto}
+.close{position:absolute;top:12px;left:12px;background:#2a2a2a;color:#fff;border-radius:50%;width:30px;height:30px;padding:0}
+[dir="ltr"] .close{left:auto;right:12px}
+input,select,textarea{width:100%;padding:10px;margin:5px 0 12px;background:var(--bg);border:1px solid #333;color:#fff;border-radius:5px}
+.side{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:250;justify-content:flex-end}
+.panel{background:var(--card);width:360px;max-width:100%;height:100%;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-inline-start:1px solid var(--gold)}
+</style>
+</head>
+<body>
+<div id="app" dir="rtl">
+
+<header>
+  <div class="nav-icons" id="nav-actions"></div>
+  <a href="#" class="logo">LUZ DE LUNA</a>
+  <div class="nav-links">
+    <a href="#catalog" id="lnk-cat">الكتالوج</a>
+    <a href="#" id="lnk-home">الرئيسية</a>
+    <button class="btn-out" style="padding:5px 12px;font-size:12px" onclick="togLang()" id="l-btn">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-sub-top">HAUTE COUTURE &amp; JOAILLERIE</div>
+  <div class="hero-brand">LUZ DE LUNA</div>
+  <h2 id="h-title">أناقة استثنائية تكتمل ببريق الذهب</h2>
+  <p id="h-sub">أزياء راقية ومجوهرات ذهبية صممت للمرأة التي تترك أثراً لا يُنسى.</p>
+  <div class="hero-btns">
+    <a href="#catalog" onclick="flt('clothes')" class="btn-gold" id="h-b1">تسوقي الأزياء</a>
+    <a href="#catalog" onclick="flt('earrings')" class="btn-out" id="h-b2">تسوقي الإكسسوارات</a>
+  </div>
+</section>
+
+<section class="sec">
+  <div style="text-align:center;margin-bottom:30px">
+    <h2 class="sec-title" id="cat-sec-t">تصفحي حسب الفئة</h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="goCat('clothes')"><img src="https://pexels.com"><div class="cat-info"><h3>أزياء وعبايات</h3><span>اكتشفي ←</span></div></div>
+    <div class="cat-card" onclick="goCat('necklaces')"><img src="https://pexels.com"><div class="cat-info"><h3>سلاسل وعقود</h3><span>اكتشفي ←</span></div></div>
+    <div class="cat-card" onclick="goCat('rings')"><img src="https://pexels.com"><div class="cat-info"><h3>خواتم وأساور</h3><span>اكتشفي ←</span></div></div>
+    <div class="cat-card" onclick="goCat('earrings')"><img src="https://pexels.com"><div class="cat-info"><h3>أقراط وحلقان</h3><span>اكتشفي ←</span></div></div>
+    <div class="cat-card" onclick="goCat('watches')"><img src="https://pexels.com"><div class="cat-info"><h3>ساعات فاخرة</h3><span>اكتشفي ←</span></div></div>
+    <div class="cat-card" onclick="goCat('glasses')"><img src="https://pexels.com"><div class="cat-info"><h3>نظارات شمسية</h3><span>اكتشفي ←</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="catalog">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-title" id="prod-sec-t">تشكيلة الأزياء والمجوهرات المختارة</h2>
+      <p class="sec-sub" id="prod-sec-s">قطع مختارة بعناية من الأزياء الفاخرة، الذهب الدافئ، والساعات التي تحكي قصة أناقتك.</p>
+    </div>
+    <input type="text" class="search-box" id="srch" placeholder="ابحثي عن منتج..." onkeyup="render()">
+  </div>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="f-btn active" onclick="flt('all',this)">All</button>
+      <button class="f-btn" onclick="flt('earrings',this)">Earrings</button>
+      <button class="f-btn" onclick="flt('necklaces',this)">Necklaces</button>
+      <button class="f-btn" onclick="flt('glasses',this)">Sunglasses</button>
+      <button class="f-btn" onclick="flt('rings',this)">Rings</button>
+      <button class="f-btn" onclick="flt('watches',this)">Watches</button>
+      <button class="f-btn" onclick="flt('bracelets',this)">Bracelets</button>
+      <button class="f-btn" onclick="flt('clothes',this)">Clothes</button>
+      <button class="f-btn" onclick="flt('shoes',this)">Shoes</button>
+    </div>
+  </div>
+  <div class="p-grid" id="grid"></div>
+</section>
+<section class="unbox">
+  <img src="https://pexels.com" alt="Gift Box">
+  <div>
+    <div style="color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:8px">THE UNBOXING EXPERIENCE</div>
+    <h2 style="font-size:32px;margin-bottom:14px">تجربة إهداء تليق بكِ</h2>
+    <p style="color:#ccc;line-height:1.7;margin-bottom:20px">تصل كل قطعة في علبتنا السوداء الملكية المزينة بالذهب، ملفوفة بورق حريري ومختومة بشعار LUZ DE LUNA مع بطاقة إهداء مكتوبة بخط اليد عند الطلب.</p>
+    <a href="#catalog" onclick="flt('necklaces')" class="btn-out">اكتشفي أطقم الهدايا</a>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div style="font-size:26px">👑</div><h4>تغليف هدايا ملكي مجاني</h4><p>علبة سوداء وذهبية فاخرة مع كل طلب</p></div>
+  <div class="trust-item"><div style="font-size:26px">🚚</div><h4>شحن سريع ومؤمن لجميع محافظات مصر</h4><p>توصيل خلال 2 إلى 5 أيام عمل</p></div>
+  <div class="trust-item"><div style="font-size:26px">🛡️</div><h4>الدفع الآمن عند الاستلام أو بالبطاقة</h4><p>ادفعي بالطريقة التي تناسبك بكل ثقة</p></div>
+</div>
+
+<footer>
+  <div><h4>LUZ DE LUNA</h4><p>دار أزياء ومجوهرات مصرية تحتفي بالمرأة العربية بأناقة استثنائية تكتمل ببريق الذهب.</p></div>
+  <div><h4>روابط سريعة</h4><ul><li><a href="#">الرئيسية</a></li><li><a href="#catalog" onclick="flt('clothes')">ملابس حريمي</a></li><li><a href="#catalog" onclick="flt('earrings')">إكسسوارات ومجوهرات</a></li></ul></div>
+  <div><h4>السياسات</h4><ul><li>سياسة الاستبدال والاسترجاع</li><li>الشحن والتوصيل</li><li>سياسة الخصوصية</li></ul></div>
+  <div><h4>النشرة البريدية</h4><p style="margin-bottom:10px">كوني أول من يكتشف التشكيلات الجديدة والعروض الخاصة.</p><input type="email" placeholder="البريد الإلكتروني"><button class="btn-gold" style="width:100%" onclick="alert('تم الاشتراك بنجاح!')">اشتركي</button></div>
+</footer>
+
+<div class="modal" id="dm"><div class="m-box" id="dc"></div></div>
+
+<div class="modal" id="auth-m">
+  <div class="m-box">
+    <button class="close" onclick="document.getElementById('auth-m').style.display='none'">X</button>
+    <div style="display:flex;gap:10px;margin-bottom:15px">
+      <button class="btn-gold" style="flex:1" id="t-in" onclick="swAuth('in')">تسجيل الدخول</button>
+      <button class="btn-out" style="flex:1" id="t-up" onclick="swAuth('up')">حساب جديد</button>
+    </div>
+    <form id="f-in" onsubmit="doLogin(event)">
+      <p style="font-size:12px;color:var(--gold);margin-bottom:10px">حساب الأدمن: admin@luz.com | الباسورد: 123456</p>
+      <label>البريد الإلكتروني</label><input type="email" id="li-e" required value="admin@luz.com">
+      <label>كلمة المرور</label><input type="password" id="li-p" required value="123456">
+      <button class="btn-gold" style="width:100%">دخول</button>
+    </form>
+    <form id="f-up" style="display:none" onsubmit="doSignup(event)">
+      <label>الاسم</label><input type="text" id="su-n" required>
+      <label>البريد الإلكتروني</label><input type="email" id="su-e" required>
+      <label>كلمة المرور</label><input type="password" id="su-p" required>
+      <button class="btn-gold" style="width:100%">إنشاء الحساب</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="add-m">
+  <div class="m-box">
+    <button class="close" onclick="document.getElementById('add-m').style.display='none'">X</button>
+    <h2 style="color:var(--gold);margin-bottom:12px">+ إضافة منتج جديد</h2>
+    <form onsubmit="saveProd(event)">
+      <label>اسم المنتج (عربي)</label><input id="np-na" required>
+      <label>اسم المنتج (إنجليزي)</label><input id="np-ne" required>
+      <label>القسم</label>
+      <select id="np-c">
+        <option value="earrings">حلقان (Earrings)</option><option value="necklaces">سلاسل (Necklaces)</option>
+        <option value="glasses">نظارات (Sunglasses)</option><option value="rings">خواتم (Rings)</option>
+        <option value="watches">ساعات (Watches)</option><option value="bracelets">انسيالات (Bracelets)</option>
+        <option value="clothes">ملابس (Clothes)</option><option value="shoes">شوزات (Shoes)</option>
+      </select>
+      <label>السعر (EGP)</label><input type="number" id="np-p" required>
+      <label>رفع صورة من جهازك أو الموبايل</label><input type="file" id="np-file" accept="image/*">
+      <label>أو رابط صورة مباشر (اختياري)</label><input id="np-url" placeholder="https://...">
+      <label>الوصف (عربي)</label><input id="np-da" required>
+      <label>الوصف (إنجليزي)</label><input id="np-de" required>
+      <button class="btn-gold" style="width:100%">حفظ ونشر المنتج</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="cm">
+  <div class="m-box">
+    <button class="close" onclick="document.getElementById('cm').style.display='none'">X</button>
+    <h2 style="color:var(--gold);margin-bottom:12px">إتمام الطلب (Checkout)</h2>
+    <form onsubmit="done(event)">
+      <label>الاسم بالكامل</label><input id="in-n" required>
+      <label>رقم الموبايل</label><input id="in-p" required>
+      <label>العنوان بالتفصيل</label><input id="in-a" required>
+      <label>طريقة الدفع</label><select id="in-y"><option>الدفع عند الاستلام (Cash on Delivery)</option><option>بطاقة بنكية (Visa / Mastercard)</option></select>
+      <button class="btn-gold" style="width:100%" id="sub-ord-btn">تأكيد الطلب الآن</button>
+    </form>
+  </div>
+</div>
+<div class="modal" id="rm"><div class="m-box" style="text-align:center" id="rc"></div></div>
+
+<div class="side" id="cs">
+  <div class="panel">
+    <div>
+      <div style="display:flex;justify-content:space-between"><h2 style="color:var(--gold)">حقيبة التسوق</h2><button onclick="togCart()" style="background:none;color:#fff;font-size:20px">X</button></div>
+      <div id="ci" style="margin-top:15px;max-height:65vh;overflow-y:auto"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">الإجمالي: <span id="tp" style="color:var(--gold)">0</span> EGP</h3>
+      <button class="btn-gold" style="width:100%" onclick="openChk()">إتمام الشراء</button>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+var lang='ar',curCat='all',cart=[],sz='M';
+var curUser=JSON.parse(localStorage.getItem('luz_u')||'null');
+var customDb=JSON.parse(localStorage.getItem('luz_p')||'[]');
+
+var baseRaw=[
+"1|earrings|450|0|أقراط «الأحجار الكريمة»|Gemstone Emerald Earrings|أقراط فاخرة مرصعة بأحجار الزمرد الأخضر محاطة بإطار من الزركون النقي.|Luxury earrings set with emerald-green stones framed in brilliant zircon.",
+"2|earrings|380|0|أقراط «اللؤلؤ الذهبي» المتدلية|Golden Pearl Drop Earrings|يجمع بين بريق الذهب وحبات اللؤلؤ الطبيعي المنسدلة بأناقة ملكية.|Combines warm gold luster with dangling natural pearls in royal elegance.",
+"3|earrings|250|0|حلق هوب ذهبي لامع يومي|Classic Polished Gold Hoops|عملي ومريح للاستخدام اليومي، قفل مفصلي ثابت ووزن خفيف جداً.|Practical daily wear with secure hinged clasp and featherlight comfort.",
+"4|necklaces|490|0|سلسلة ذهبية بدلاية شمس ملكية|Royal Sun Medallion Necklace|سلسلة مطلية ذهب عيار 18 تتوسطها دلاية محفورة بتفاصيل دقيقة.|18k gold-plated chain centered with an intricately engraved medallion.",
+"5|necklaces|390|0|سلسلة فضة طبقات بدلاية كف|Silver Hamsa Layered Necklace|تصميم مزدوج فاخر من الفضة اللامعة مزين بفصوص متدلية ودلاية كف.|Two-tier silver chain featuring dangling crystal bezels and Hamsa charm.",
+"6|rings|460|0|خاتم «الزمرد» الكوكتيل|Emerald Cocktail Halo Ring|يتوسطه حجر زمردي بقصة مستطيلة محاط بهالة من الفصوص البيضاء اللامعة.|Features a rectangular emerald stone framed by a halo of white crystals.",
+"7|rings|410|0|خاتم «الإرث» الذهبي|Heritage Gold Signet Ring|خاتم سيجنت مربع بسطح مصقول ونقوش هندسية فاخرة تناسب الإطلالات الراقية.|Square top signet ring with polished finish and geometric engravings.",
+"8|bracelets|420|0|سوار تنس «النجوم» الماسي|Starlight Crystal Tennis Bracelet|صف متصل من فصوص الزركون عالية النقاء ببريق الألماس وقفل أمان مزدوج.|Continuous row of high-clarity white zircon stones with double safety clasp.",
+"9|bracelets|390|0|سوار «الملكة» الذهبي العريض|Queen Wide Gold Cuff Bangle|أسورة كاف صلبة بسطح ذهبي مصقول كالمرآة لإطلالة جريئة في السهرات.|Solid open cuff bangle in mirror-polished gold for bold evening looks.",
+"10|watches|1850|0|ساعة «لونا» الذهبية كرونوغراف|Luna Gold Chronograph Watch|ساعة فاخرة مصنوعة من الستانلس ستيل المطلي بالذهب مع عدادات فرعية.|Luxury gold-toned stainless steel chronograph featuring precision subdials.",
+"11|watches|1650|0|ساعة «الشمس» الذهبية الرفيعة|Soleil Slim Rectangular Watch|تصميم كلاسيكي مستطيل مستوحى من الساعات الباريسية بسوار ذهبي أنيق.|Parisian-inspired rectangular gold timepiece with sleek bracelet.",
+"12|glasses|480|0|نظارة شمس سداسية سوداء|Hexagonal Black Rimless Shades|تصميم سداسي جريء بدون إطار مع حماية UV400 وجسر ذهبي فاخر.|Bold rimless hexagonal dark lenses with UV400 protection and gold bridge.",
+"13|glasses|520|0|نظارة أفياتور ذهبية كلاسيك|Classic Gold Aviator Sunglasses|التصميم الطيار الخالد بإطار معدني ذهبي وعدسات مستقطبة مانعة للانعكاس.|Timeless aviator silhouette in gold metal with anti-glare polarized lenses.",
+"14|clothes|2250|1|عباية «السلطانة» السوداء المطرزة بالذهب|Sultana Gold-Embroidered Abaya|عباية ملكية من الكريب الفاخر مطرزة بخيوط ذهبية على الأكمام والصدر.|Royal black crepe abaya intricately embroidered with gold threadwork.",
+"15|clothes|1950|1|عباية «منتصف الليل» الحريرية|Midnight Silk Embroidered Abaya|خامة حريرية ناعمة باللون الأزرق الملكي مع تطريز فضي وذهبي فخم.|Soft royal-blue silk-blend abaya adorned with silver and gold embroidery.",
+"16|clothes|1850|1|فستان كوكتيل «الرمال» بكم منسدل|Sand Draped Cocktail Dress|فستان سهرة أنيق بلون الشمبانيا الذهبي وقصة منسدلة تبرز جمال القوام.|Elegant champagne-gold evening dress with a flattering draped sleeve.",
+"17|clothes|1750|1|كاب مخملي «الليل» بمشبك ذهبي|Velvet Night Cape with Gold Clasp|كاب سهرة مخملي أسود فاخر مزود بمشبك رقبة ذهبي مرصع لإطلالة ملكية.|Luxurious black velvet evening cape finished with an ornate gold neck clasp.",
+"18|shoes|1850|3|حذاء كعب كلاسيك مدبب|Pointed-Toe Gold Trim Heels|حذاء سهرات أنيق بكعب متوسط مريح وتصميم مدبب مع إكسسوار ذهبي أمامي.|Elegant pointed-toe evening heels with mid-height heel and gold trim.",
+"19|shoes|2150|3|هاف بوت جلد طبيعي أسود|Genuine Leather Half Boot|هاف بوت أنيق مصنوع من الجلد الطبيعي بنعل مريح مقاوم للانزلاق.|Genuine leather half boot with comfortable anti-slip orthopedic sole.",
+"20|shoes|1750|3|سنيكرز جلد أبيض وذهبي|White & Gold Leather Sneakers|سنيكرز كاجوال فاخر من الجلد الأبيض الناعم بلمسات ذهبية ونعل خفيف.|Luxury white leather casual sneakers with gold heel accents."
+];
+
+var baseDb=baseRaw.map(function(r){var a=r.split('|');return[+a[0],a[1],+a[2],+a[3],a[4],a[5],a[6],a[7],''];});
+var catImgs={
+  earrings:'https://pexels.com',
+  necklaces:'https://pexels.com',
+  glasses:'https://pexels.com',
+  rings:'https://pexels.com',
+  watches:'https://pexels.com',
+  bracelets:'https://pexels.com',
+  clothes:'https://pexels.com',
+  shoes:'https://pexels.com'
+};
+function getAll(){return customDb.concat(baseDb);}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.innerText=txt;return e;}
+
+function upNav(){
+  var n=document.getElementById('nav-actions');
+  var h='<button class="icon-btn" onclick="togCart()">🛍️ <span class="badge" id="cnt">'+cart.length+'</span></button>';
+  if(curUser){
+    h+='<button class="btn-gold" style="padding:6px 12px;font-size:12px" onclick="document.getElementById(\'add-m\').style.display=\'flex\'">+ إضافة منتج</button>';
+    h+='<button class="icon-btn" style="font-size:12px" onclick="logout()">خروج ('+curUser.name+')</button>';
+  }else{
+    h+='<button class="icon-btn" onclick="document.getElementById(\'auth-m\').style.display=\'flex\'">👤 دخول</button>';
+  }
+  n.innerHTML=h;
+}
+
+function swAuth(t){
+  document.getElementById('f-in').style.display=t=='in'?'block':'none';
+  document.getElementById('f-up').style.display=t=='up'?'block':'none';
+  document.getElementById('t-in').className=t=='in'?'btn-gold':'btn-out';
+  document.getElementById('t-up').className=t=='up'?'btn-gold':'btn-out';
+}
+function doLogin(e){
+  e.preventDefault();
+  var em=document.getElementById('li-e').value,pw=document.getElementById('li-p').value;
+  var us=JSON.parse(localStorage.getItem('luz_us')||'[{"name":"Admin","email":"admin@luz.com","pass":"123456"}]');
+  var f=us.find(function(u){return u.email==em&&u.pass==pw;});
+  if(!f)return alert('بيانات الدخول غير صحيحة');
+  curUser=f;localStorage.setItem('luz_u',JSON.stringify(f));
+  document.getElementById('auth-m').style.display='none';upNav();render();
+}
+function doSignup(e){
+  e.preventDefault();
+  var u={name:document.getElementById('su-n').value,email:document.getElementById('su-e').value,pass:document.getElementById('su-p').value};
+  var us=JSON.parse(localStorage.getItem('luz_us')||'[{"name":"Admin","email":"admin@luz.com","pass":"123456"}]');
+  us.push(u);localStorage.setItem('luz_us',JSON.stringify(us));
+  curUser=u;localStorage.setItem('luz_u',JSON.stringify(u));
+  document.getElementById('auth-m').style.display='none';upNav();render();
+}
+function logout(){curUser=null;localStorage.removeItem('luz_u');upNav();render();}
+
+function saveProd(e){
+  e.preventDefault();
+  var c=document.getElementById('np-c').value,szt=c=='clothes'?1:c=='shoes'?3:0;
+  var file=document.getElementById('np-file').files[0],url=document.getElementById('np-url').value;
+  function finish(imgSrc){
+    var item=[Date.now(),c,+document.getElementById('np-p').value,szt,document.getElementById('np-na').value,document.getElementById('np-ne').value,document.getElementById('np-da').value,document.getElementById('np-de').value,imgSrc];
+    customDb.unshift(item);localStorage.setItem('luz_p',JSON.stringify(customDb));
+    document.getElementById('add-m').style.display='none';e.target.reset();render();
+    alert('تم نشر المنتج بنجاح!');
+  }
+  if(file){var r=new FileReader();r.onload=function(ev){finish(ev.target.result);};r.readAsDataURL(file);}
+  else finish(url);
+}
+function delProd(id){customDb=customDb.filter(function(x){return x[0]!=id;});localStorage.setItem('luz_p',JSON.stringify(customDb));render();}
+
+function render(){
+  var g=document.getElementById('grid'),q=document.getElementById('srch').value.toLowerCase();g.innerHTML='';
+  getAll().forEach(function(i){
+    if(curCat!='all'&&i[1]!=curCat)return;
+    if(q&&!i[4].toLowerCase().includes(q)&&!i[5].toLowerCase().includes(q))return;
+    var card=el('div','p-card'),img=el('img','p-img');
+    img.src=(i[8]&&i[8].trim()!='')?i[8]:catImgs[i[1]];img.onclick=function(){openD(i[0]);};
+    var body=el('div','p-body'),h3=el('h3','p-title',lang=='ar'?i[4]:i[5]);
+    var pr=el('div','p-price','LE '+i[2].toLocaleString());
+    body.append(h3);
+    if(i[3]>0){
+      var szDiv=el('div','p-sizes');
+      (i[3]==1?['S','M','L','XL']:['38','39','40','41']).forEach(function(s){szDiv.append(el('span','p-sz',s));});
+      body.append(szDiv);
+    }
+    body.append(pr);
+    var btn=el('button','btn-gold',i[3]>0?(lang=='ar'?'اختاري المقاس':'Select Size'):(lang=='ar'?'إضافة سريعة':'Quick Add'));
+    btn.style.width='100%';btn.onclick=function(){i[3]>0?openD(i[0]):addC(i[0],0);};
+    body.append(btn);
+    if(curUser&&i[0]>1000){
+      var db=el('button','','حذف المنتج');db.style.cssText='width:100%;margin-top:6px;background:#7f1d1d;color:#fff;padding:6px';
+      db.onclick=function(){delProd(i[0]);};body.append(db);
+    }
+    card.append(img,body);g.append(card);
+  });
+}
+
+function goCat(c){curCat=c;document.getElementById('catalog').scrollIntoView({behavior:'smooth'});render();}
+function flt(c,b){curCat=c;if(b){document.querySelectorAll('.f-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');}render();}
+
+function openD(id){
+  var i=getAll().find(function(x){return x[0]==id;}),box=document.getElementById('dc');box.innerHTML='';
+  var cl=el('button','close','X');cl.onclick=function(){document.getElementById('dm').style.display='none';};
+  var img=el('img');img.src=(i[8]&&i[8].trim()!='')?i[8]:catImgs[i[1]];img.style.cssText='width:100%;height:260px;object-fit:cover;border-radius:8px';
+  var h2=el('h2','',lang=='ar'?i[4]:i[5]);h2.style.cssText='color:var(--gold);margin:12px 0';
+  var p=el('p','',lang=='ar'?i[6]:i[7]);p.style.cssText='color:#ccc;line-height:1.6';
+  box.append(cl,img,h2,p);
+  if(i[3]>0){
+    var arr=i[3]==1?['S','M','L','XL']:['38','39','40','41','42'];sz=arr[0];var sd=el('div');sd.style.margin='12px 0';
+    arr.forEach(function(s,idx){
+      var sb=el('button',idx==0?'btn-gold':'btn-out',s);sb.style.cssText='margin:3px;padding:6px 14px';
+      sb.onclick=function(){sz=s;sd.querySelectorAll('button').forEach(function(b){b.className='btn-out';});sb.className='btn-gold';};
+      sd.append(sb);
+    });
+    box.append(sd);
+  }
+  var pr=el('h3','','LE '+i[2].toLocaleString());pr.style.cssText='color:var(--gold);margin:12px 0';
+  var add=el('button','btn-gold',lang=='ar'?'أضيفي لحقيبة التسوق':'Add to Bag');add.style.width='100%';
+  add.onclick=function(){addC(i[0],1);document.getElementById('dm').style.display='none';};
+  box.append(pr,add);document.getElementById('dm').style.display='flex';
+}
+
+function addC(id,w){var i=getAll().find(function(x){return x[0]==id;}),s=i[3]>0?' ('+(w?sz:(i[3]==1?'M':'40'))+')':'';cart.push({n:lang=='ar'?i[4]:i[5],p:i[2],s:s});upC();togCart();}
+function upC(){
+  var l=document.getElementById('ci'),tot=0;if(document.getElementById('cnt'))document.getElementById('cnt').innerText=cart.length;l.innerHTML='';
+  cart.forEach(function(c,idx){
+    tot+=c.p;var row=el('div');row.style.cssText='display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:10px 0;font-size:13px';
+    var sp=el('span','',c.n+c.s+' - LE '+c.p),del=el('button','','X');del.style.cssText='background:none;color:red;padding:0';
+    del.onclick=function(){cart.splice(idx,1);upC();};row.append(sp,del);l.append(row);
+  });
+  document.getElementById('tp').innerText=tot.toLocaleString();
+}
+function togCart(){var s=document.getElementById('cs');s.style.display=s.style.display=='flex'?'none':'flex';}
+function openChk(){if(!cart.length)return alert('حقيبة التسوق فارغة!');togCart();document.getElementById('cm').style.display='flex';}
+
+function done(e){
+  e.preventDefault();
+  var btn=document.getElementById('sub-ord-btn');btn.innerText='جاري إرسال الطلب...';
+  var ord='LUZ-'+Math.floor(1000+Math.random()*9000);
+  var nm=document.getElementById('in-n').value,ph=document.getElementById('in-p').value,ad=document.getElementById('in-a').value,py=document.getElementById('in-y').value,tot=document.getElementById('tp').innerText;
+  var itemsTxt=cart.map(function(c){return c.n+c.s+' (LE '+c.p+')';}).join(' | ');
+
+  fetch('https://web3forms.com',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({access_key:'8e7b55e2-bfd6-41ce-b20b-fca84a82b366',subject:'New Order '+ord+' - LUZ DE LUNA',from_name:'LUZ DE LUNA Store',Order_ID:ord,Customer:nm,Phone:ph,Address:ad,Payment:py,Items:itemsTxt,Total:tot+' EGP'})
+  }).catch(function(){});
+
+  setTimeout(function(){
+    btn.innerText='تأكيد الطلب الآن';document.getElementById('cm').style.display='none';
+    var box=document.getElementById('rc');box.innerHTML='';
+    var h2=el('h2','','✅ تم الطلب بنجاح!');h2.style.color='var(--gold)';
+    var det=el('div');det.style.cssText='background:#0a0a0a;padding:15px;border-radius:8px;margin:15px 0;text-align:start;border:1px dashed var(--gold);line-height:1.8;font-size:14px';
+    det.innerHTML='<p><b>رقم الطلب:</b> #'+ord+'</p><p><b>الاسم:</b> '+nm+'</p><p><b>الموبايل:</b> '+ph+'</p><p><b>العنوان:</b> '+ad+'</p><p><b>المنتجات:</b> '+itemsTxt+'</p><p style="color:var(--gold)"><b>الإجمالي:</b> LE '+tot+'</p>';
+    var wa=el('a','','تأكيد الطلب عبر واتساب');wa.href='https://wa.me('طلب جديد من LUZ DE LUNA #' + ord + '\nالاسم: ' + nm + '\nالعنوان: ' + ad + '\nالمنتجات: ' + itemsTxt + '\nالإجمالي: LE ' + tot);
+    wa.target='_blank';wa.style.cssText='display:block;background:#25D366;color:#000;padding:12px;border-radius:6px;font-weight:bold;margin-bottom:10px';
+    var cl=el('button','btn-out','إغلاق');cl.style.width='100%';cl.onclick=function(){document.getElementById('rm').style.display='none';};
+    box.append(h2,det,wa,cl);document.getElementById('rm').style.display='flex';cart=[];upC();
+  },600);
+}
+
+function togLang(){
+  lang=lang=='ar'?'en':'ar';document.getElementById('app').dir=lang=='ar'?'rtl':'ltr';
+  document.getElementById('l-btn').innerText=lang=='ar'?'English':'عربي';
+  document.getElementById('h-title').innerText=lang=='ar'?'أناقة استثنائية تكتمل ببريق الذهب':'Exceptional Elegance Completed with Gold';
+  document.getElementById('h-sub').innerText=lang=='ar'?'أزياء راقية ومجوهرات ذهبية صممت للمرأة التي تترك أثراً لا يُنسى.':'Luxury fashion and golden jewelry crafted for the woman who leaves an unforgettable mark.';
+  upNav();render();
+}
+upNav();render();
+</script>
